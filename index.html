@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Horizon — R4vyn</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:white;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:1.5rem;
+    margin-bottom:40px;
+    opacity:0.8;
+}
+
+#countdown{
+    font-size:3rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+#message{
+    margin-top:30px;
+    font-size:2rem;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>THE HORIZON</h1>
+    <h2>by R4vyn</h2>
+
+    <div id="countdown">Loading...</div>
+    <div id="message"></div>
+</div>
+
+<script>
+const releaseDate = new Date("2026-07-10T00:00:00+01:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = releaseDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML = "00:00:00:00";
+        document.getElementById("message").innerHTML = "THE HORIZON IS OUT NOW";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60))
+        / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60))
+        / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
